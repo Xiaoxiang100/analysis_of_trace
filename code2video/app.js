@@ -216,8 +216,6 @@ $('#compare-button').addEventListener('click', () => {
 function focusEvent(index) {
   $('#trace-search').value = '';
   $('#issues-only').checked = false;
-  $('#gallery-filter').value = data.media.some(m => !m.video && m.group === 'stage') ? 'stage' : 'all';
-  $('#compare-button').disabled = data.media.filter(m => !m.video).length < 2;
   renderTimeline();
   const card = $(`#event-${index}`);
   if (!card) return;
@@ -268,6 +266,8 @@ async function selectTask() {
   $('#trace-search').value = '';
   $('#issues-only').checked = false;
   galleryLimit = 36;
+  $('#gallery-filter').value = data.media.some(m => !m.video && m.group === 'stage') ? 'stage' : 'all';
+  $('#compare-button').disabled = data.media.filter(m => !m.video).length < 2;
   renderTimeline();
   for (const [name, title] of [['operations', '连接与文件传输记录'], ['progress', '重复进度消息']]) {
     const section = $(`#${name}`);
