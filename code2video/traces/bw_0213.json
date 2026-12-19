@@ -1,0 +1,626 @@
+{
+  "编号": "bw_0213",
+  "任务": "火烈鸟涉水觅食",
+  "类别": "动画",
+  "模型": "gpt-6.1-sol",
+  "推理强度": "ultra",
+  "过程概览": [
+    "建立双鸟骨骼、步态、低头觅食和跟随镜头，渲染关键帧。",
+    "首轮出现几何拉伸，读取骨骼与网格数据，将问题定位到后方鸟的缩放继承，再修改骨骼设置。",
+    "逐帧检查边界和头颈连接，调整取景与植被，输出并验证 80 帧视频。"
+  ],
+  "任务原文": "I'm the visualization contractor on a client job and need a previz from this reference to review framing and camera choices; feedback and angle changes will follow. Recreate two pink flamingos wading in a shallow pool, with one lowering its head and dipping its beak into the water to feed; retain reflections, rocks, and background greenery and trees. Keep the rig and animation editable, and match the reference action timing, framing, camera movement, materials, and lighting. The priority is the long-legged gait, feeding motion, and water reflections. Use your judgment on detail. Deliver a rendered H.264 .mp4 at 1920×1080, 30fps, matching the roughly 2.7-second reference, plus the editable .blend.",
+  "最终效果": "../media/bw_0213/0.mp4",
+  "主会话用量": {
+    "input_tokens": 15758714,
+    "cached_input_tokens": 15427584,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 60529,
+    "reasoning_output_tokens": 31363,
+    "total_tokens": 15819243
+  },
+  "子任务": [
+    {
+      "名称": "/root/rig_review",
+      "开始时间": "2026-11-16T02:20:03.696Z",
+      "公开回复": [
+        {
+          "时间": "2026-11-16T02:23:19.795Z",
+          "消息": "已核查参考帧，建议采用以下关键姿态：\n\n- 第 1 帧：前景鸟保持紧凑的 S 形颈部，一只脚向前迈出。\n- 第 15–25 帧：颈部逐渐展开，头部向右下方移动，喙尖首次接触水面。\n- 第 25–80 帧：保持喙尖入水，颈部形成平滑长弧，双腿继续交替迈步。\n- 后方鸟：头颈收在背部右侧，主要以单腿站立，仅保留轻微呼吸起伏。\n\n每只鸟使用独立 Armature，设置整体、身体、头部、颈部、双翼和双腿控制。颈部采用连续网格与平滑骨骼权重；腿部使用足部 IK，支撑阶段保持脚掌世界坐标稳定。\n\n画面应保留浅粉近白的羽毛、珊瑚色腿部与翅根、深青绿色水面、清晰身体倒影。摄影机平稳向右追踪，使前景鸟身体保持在画面中部，同时让后方鸟、岩石和树干逐渐向左移动。"
+        },
+        {
+          "时间": "2026-11-16T02:25:59.178Z",
+          "消息": "已创建 [verify_delivery.py](WORKSPACE/scripts/verify_delivery.py)，未执行。\n\n核验结果写入 `BW_TASK_ROOT/exports/verification.json`；任一检查失败时立即抛出错误。"
+        },
+        {
+          "时间": "2026-11-16T02:32:09.292Z",
+          "消息": "已完成只读审查。\n\n- 权重、Armature 修改器、颈部姿态赋值和足部 IK 能够正常配合。\n- 前鸟完全低头时，喙尖约在 `z=0.046`，比水面低约 3.4 厘米。\n- 后鸟收颈曲线主要进入身体体积，可形成睡姿。\n- 椭球网格的面顺序产生朝内法线，建议统一重新计算朝外法线。\n- 当前双腿合计约完成 4 次迈步，需要结合预览核对参考中的约 3 次落脚。\n- 颈部末圈的混合权重可能使头颈接缝产生轻微偏移，应检查实际渲染。"
+        },
+        {
+          "时间": "2026-11-16T02:35:24.542Z",
+          "消息": "诊断数据表明，颈骨的非均匀缩放沿父子链累积剪切，导致后鸟头颈严重偏移。\n\n全部骨骼设置 `inherit_scale='NONE'`、使用线性变形并逐帧核验 evaluated bounds，可以验证当前实现。还应检查 `neck_12.tail` 与 `head.head` 的距离接近零，以及后鸟头部保持在身体附近。"
+        },
+        {
+          "时间": "2026-11-16T02:48:59.687Z",
+          "消息": "已扩展 [verify_delivery.py](WORKSPACE/scripts/verify_delivery.py)，加入逐帧变形边界、头颈连接、前景足部 IK 检查、指定帧坐标和两个交付文件的 SHA-256。未执行脚本或保存工程。"
+        }
+      ]
+    },
+    {
+      "名称": "/root/environment",
+      "开始时间": "2026-11-16T02:22:27.780Z",
+      "公开回复": [
+        {
+          "时间": "2026-11-16T02:25:17.314Z",
+          "消息": "已创建 [environment.py](WORKSPACE/scripts/environment.py)，入口为 `build_environment()`。\n\n包含真实反射水面、浅水池底、左侧岩石岛、树干树根、背景树冠、灌木、草叶及少量漂浮碎叶，无外部贴图依赖。Python 语法检查通过；实际光照与反射效果待整合预览核查。"
+        },
+        {
+          "时间": "2026-11-16T02:43:08.604Z",
+          "消息": "[environment.py](WORKSPACE/scripts/environment.py) 已修改：后景植物移远、树冠增加实体与叶片密度，岩石增加斜面及碎石，水面增强真实反射。按要求未执行，等待主代理整合渲染检查。"
+        }
+      ]
+    },
+    {
+      "名称": "/root/render_control",
+      "开始时间": "2026-11-16T02:22:42.089Z",
+      "公开回复": [
+        {
+          "时间": "2026-11-16T02:25:17.271Z",
+          "消息": "已完成三个脚本并通过语法检查：\n\n- `launch_job.py`：读取目标脚本配置，启动独立后台任务。\n- `job_worker.py`：保存 Blender 进程编号与真实退出码。\n- `job_status.py`：查询进度、日志、完成帧和输出文件。\n\n日志、状态、缓存与临时文件全部位于 `BW_TASK_ROOT`。尚未运行远程任务。"
+        },
+        {
+          "时间": "2026-11-16T02:50:03.562Z",
+          "消息": "已修改 `job_status.py`：日志末尾缩减至 3000 字节，增加真实帧进度和验证结果摘要，保留进程核查。语法检查通过，未执行远程操作。"
+        }
+      ]
+    }
+  ],
+  "协作记录": [
+    {
+      "时间": "2026-11-16T02:20:03.620Z",
+      "调用": "spawn_agent",
+      "对象": "rig_review"
+    },
+    {
+      "时间": "2026-11-16T02:22:07.351Z",
+      "调用": "send_message",
+      "对象": "rig_review"
+    },
+    {
+      "时间": "2026-11-16T02:22:27.715Z",
+      "调用": "spawn_agent",
+      "对象": "environment"
+    },
+    {
+      "时间": "2026-11-16T02:22:42.011Z",
+      "调用": "spawn_agent",
+      "对象": "render_control"
+    },
+    {
+      "时间": "2026-11-16T02:23:01.457Z",
+      "调用": "send_message",
+      "对象": "render_control"
+    },
+    {
+      "时间": "2026-11-16T02:23:08.245Z",
+      "调用": "send_message",
+      "对象": "render_control"
+    },
+    {
+      "时间": "2026-11-16T02:23:52.694Z",
+      "调用": "followup_task",
+      "对象": "rig_review"
+    },
+    {
+      "时间": "2026-11-16T02:29:03.214Z",
+      "调用": "followup_task",
+      "对象": "rig_review"
+    },
+    {
+      "时间": "2026-11-16T02:33:16.806Z",
+      "调用": "followup_task",
+      "对象": "rig_review"
+    },
+    {
+      "时间": "2026-11-16T02:34:52.643Z",
+      "调用": "send_message",
+      "对象": "rig_review"
+    },
+    {
+      "时间": "2026-11-16T02:41:34.905Z",
+      "调用": "followup_task",
+      "对象": "environment"
+    },
+    {
+      "时间": "2026-11-16T02:47:49.494Z",
+      "调用": "followup_task",
+      "对象": "rig_review"
+    },
+    {
+      "时间": "2026-11-16T02:48:59.227Z",
+      "调用": "send_message",
+      "对象": "rig_review"
+    },
+    {
+      "时间": "2026-11-16T02:49:41.959Z",
+      "调用": "followup_task",
+      "对象": "render_control"
+    }
+  ],
+  "执行过程": [
+    {
+      "阶段": 1,
+      "事件编号": 2,
+      "公开消息": "我会先读取任务文件和参考媒体，确认画面、动作节奏与镜头运动，再创建可编辑的 Blender 工程并渲染视频。",
+      "相关文件": [
+        ".gitignore",
+        "inspect_reference"
+      ],
+      "相关预览": [],
+      "相关命令事件": [
+        4,
+        6,
+        8,
+        11,
+        13,
+        18,
+        20,
+        23
+      ],
+      "公开摘要": [
+        "**Checking local frame tools**\n**Inspecting rig scripts**",
+        "**Preparing remote frame inspection**",
+        "**Delegating environment design**",
+        "**Refining bird framing**\n**Setting up bird camera**"
+      ]
+    },
+    {
+      "阶段": 2,
+      "事件编号": 25,
+      "公开消息": "参考视频为 80 帧、30fps，时长 2.667 秒。前景火烈鸟向右涉水，约前一秒完成低头，随后保持喙部入水；镜头向右跟随，后方火烈鸟与岸边岩石在画面中向左移动。我会保留这个节奏，并用骨骼、脚部控制器和关键帧保存可编辑动画。",
+      "相关文件": [
+        ".gitignore",
+        "flamingo",
+        "inspect_reference"
+      ],
+      "相关预览": [],
+      "相关命令事件": [
+        4,
+        6,
+        8,
+        11,
+        13,
+        18,
+        20,
+        23,
+        35,
+        38,
+        39
+      ],
+      "公开摘要": [
+        "**Creating bird module**",
+        "**Building preview scene script**\n**Configuring render launcher**",
+        "**Setting up armature bones**\n**Setting up neck weighting**\n**Setting leg chain lengths**",
+        "**Preparing verification script**",
+        "**Implementing feather mesh creation**\n**Preparing parametric body mesh**\n**Shaping head and beak**",
+        "**Inspecting code modules**",
+        "**Fixing duplicate vertex groups**\n**Raising neck endpoint**\n**Fixing IK rig**"
+      ]
+    },
+    {
+      "阶段": 3,
+      "事件编号": 41,
+      "公开消息": "参考中的羽毛接近浅粉与象牙白，腿部和翅根颜色更鲜明，水面倒影完整可辨。我正在按这些特征制作模型，并检查低头后的喙尖高度和支撑脚位置，随后渲染首帧、中间帧和末帧确认构图。",
+      "相关文件": [
+        "build_scene",
+        "flamingo",
+        "render_final"
+      ],
+      "相关预览": [],
+      "相关命令事件": [
+        35,
+        38,
+        39,
+        45,
+        48,
+        52
+      ],
+      "公开摘要": [
+        "**Launching the run**",
+        "**Checking root trajectory**\n**Scaling pose bone lengths**\n**Validating mesh continuity**",
+        "**Getting status**",
+        "**Awaiting critique**",
+        "**Configuring the runtime launcher**"
+      ]
+    },
+    {
+      "阶段": 4,
+      "事件编号": 55,
+      "公开消息": "后台启动返回退出码 127，日志显示启动器取得了运行环境中的加载程序路径，预览尚未开始。我会将后台命令改为服务器提供的 Blender 启动入口，重新运行并核验退出结果。",
+      "相关文件": [
+        "build_scene",
+        "flamingo",
+        "job_status",
+        "launch_job",
+        "render_final"
+      ],
+      "相关预览": [],
+      "相关命令事件": [
+        45,
+        48,
+        52,
+        60,
+        64
+      ],
+      "公开摘要": [
+        "**Requesting code math review**",
+        "**Monitoring the 20-second run.**\n**Checking leg rig logs.**",
+        "**Updating progress status**",
+        "**Building mesh dependencies**\n**Adding tip verification**"
+      ]
+    },
+    {
+      "阶段": 5,
+      "事件编号": 66,
+      "公开消息": "独立 Blender 进程已正常运行，正在生成两套骨骼动画。工程会保留脚部 IK 控制器、连续颈部网格和摄影机关键帧；预览完成后，我会检查水面倒影、喙部接触和三处关键构图。",
+      "相关文件": [
+        "flamingo",
+        "job_status",
+        "launch_job",
+        "start_final",
+        "start_preview"
+      ],
+      "相关预览": [],
+      "相关命令事件": [
+        60,
+        64,
+        70
+      ],
+      "公开摘要": [
+        "**Checking active tasks**",
+        "**Building sampled dependency updates**\n**Awaiting first preview**\n**Awaiting render progress**",
+        "**Checking code conclusion**"
+      ]
+    },
+    {
+      "阶段": 6,
+      "事件编号": 75,
+      "公开消息": "动画检查确认，支撑阶段的脚掌保持固定世界坐标，低头后的喙尖预计进入水面约两厘米。后方火烈鸟采用收颈单腿站立姿态。当前正在生成实际预览，用于核对这些接触关系和倒影效果。",
+      "相关文件": [
+        "start_final",
+        "start_preview"
+      ],
+      "相关预览": [
+        "../media/bw_0213/81.webp"
+      ],
+      "相关命令事件": [
+        70,
+        76,
+        80
+      ],
+      "公开摘要": [
+        "**Waiting for first preview**",
+        "**Checking preview render time**\n**Patching gait and normals**",
+        "**Investigating oversized body**\n**Inspecting mesh bounds**\n**Preparing mesh diagnostics**"
+      ]
+    },
+    {
+      "阶段": 7,
+      "事件编号": 82,
+      "公开消息": "首帧预览显示，鸟体网格出现了异常拉伸，遮挡了画面。颈部和水面已经可见，但当前工程需要修正。我会检查实际网格范围、骨骼变换和变形设置，修正后重新渲染三张预览。",
+      "相关文件": [
+        "inspect_scene"
+      ],
+      "相关预览": [
+        "../media/bw_0213/81.webp",
+        "../media/bw_0213/82.webp",
+        "../media/bw_0213/83.webp"
+      ],
+      "相关命令事件": [
+        76,
+        80,
+        86
+      ],
+      "公开摘要": [
+        "**Checking scaled-bone deformation**\n**Checking armature logs**",
+        "**Setting neck inherit scale**\n**Preparing animated bounds checks**\n**Disabling mesh modifiers**",
+        "**Running shade evaluation**"
+      ]
+    },
+    {
+      "阶段": 8,
+      "事件编号": 90,
+      "公开消息": "实际数据将异常定位到后方火烈鸟的颈骨：连续继承的非均匀缩放使部分骨骼延伸到了数十米。下一轮会取消颈骨的缩放继承，统一网格朝外法线，并在渲染前检查两只鸟每帧的实际边界；步态也会调整为接近参考中的三次交替迈步。",
+      "相关文件": [
+        "build_scene",
+        "flamingo",
+        "inspect_scene"
+      ],
+      "相关预览": [
+        "../media/bw_0213/82.webp",
+        "../media/bw_0213/83.webp",
+        "../media/bw_0213/84.webp",
+        "../media/bw_0213/85.webp",
+        "../media/bw_0213/86.webp"
+      ],
+      "相关命令事件": [
+        86,
+        94,
+        99,
+        103
+      ],
+      "公开摘要": [
+        "**Preparing stage02 preview**\n**Inspecting bbone inheritance**",
+        "**Adjusting main-body framing**\n**Checking stage-two framing**",
+        "**Waiting for preview**",
+        "**Preparing local render setup**\n**Verifying final render frames**",
+        "**Fetching item 3**",
+        "**Tweaking camera and samples**\n**Configuring final samples**",
+        "**Adjusting reflection framing**\n**Adjusting camera framing**",
+        "**Tuning camera angle**\n**Calculating camera projection**",
+        "**Adjusting camera framing**\n**Checking reflection framing**",
+        "**Inspecting reflection geometry**\n**Inspecting high-res frame**\n**Identifying bird reflections**",
+        "**Tuning camera perspective**\n**Testing camera angles**",
+        "**Calculating camera framing**\n**Testing lens framing**",
+        "**Adjusting framing for reflection**\n**Testing camera framing**",
+        "**Tuning lens perspective**\n**Refining camera angle**",
+        "**Refining elongated wing feathers**\n**Repositioning rear shrubs**",
+        "**Adding dense foliage clusters**\n**Mixing glossy water shader**",
+        "**Widening lens for framing**\n**Setting lens and target**",
+        "**Preparing stage03 camera edits**"
+      ]
+    },
+    {
+      "阶段": 9,
+      "事件编号": 117,
+      "公开消息": "第二阶段三张预览均已正常渲染，80 帧网格边界检查通过。画面中主体偏左，背景叶片较密，身体倒影靠近下边缘。我会向右调整取景并稍微扩大视野，将背景植物移远，让主体和倒影更清楚。",
+      "相关文件": [
+        "build_scene",
+        "flamingo",
+        "render_final"
+      ],
+      "相关预览": [
+        "../media/bw_0213/84.webp",
+        "../media/bw_0213/85.webp",
+        "../media/bw_0213/86.webp",
+        "../media/bw_0213/88.webp",
+        "../media/bw_0213/89.webp"
+      ],
+      "相关命令事件": [
+        94,
+        99,
+        103,
+        124,
+        128,
+        131
+      ],
+      "公开摘要": [
+        "**Preparing body feather changes**\n**Refining leg stance**",
+        "**Adding pose validation checks**\n**Setting stage3 save name**",
+        "**Adjusting camera target**",
+        "**Updating render configuration**\n**Awaiting render environment**",
+        "**Running stage 3**",
+        "**Patching reviewed ring offset**\n**Preparing footstep ripples**",
+        "**Checking full reference video**"
+      ]
+    },
+    {
+      "阶段": 10,
+      "事件编号": 133,
+      "公开消息": "第三阶段已扩大取景范围，并将背景植物移到更远处。两只鸟的头颈连接也加入了逐帧检查。预览确认后，将渲染完整 80 帧，并对 H.264 视频进行完整解码和参数核验。",
+      "相关文件": [
+        "build_scene",
+        "render_final"
+      ],
+      "相关预览": [
+        "../media/bw_0213/87.webp",
+        "../media/bw_0213/88.webp",
+        "../media/bw_0213/89.webp"
+      ],
+      "相关命令事件": [
+        124,
+        128,
+        131,
+        135
+      ],
+      "公开摘要": [
+        "**Preparing final camera screenshot**\n**Preparing rig validation report**",
+        "**Aligning beak and foot ripples**\n**Reviewing foot placement**",
+        "**Tuning gait phase**\n**Tuning foot landing**",
+        "**Tuning leg defaults**\n**Preparing toe webbing**"
+      ]
+    },
+    {
+      "阶段": 11,
+      "事件编号": 140,
+      "公开消息": "第三阶段已能清楚看到两只鸟、低头动作和水面倒影。预览中喙部波纹中心略偏前，首帧摆动脚也偏后。我会将波纹移到实际接触点，并调整步态相位，确认结果后开始最终渲染。",
+      "相关文件": [
+        "build_scene",
+        "flamingo"
+      ],
+      "相关预览": [
+        "../media/bw_0213/87.webp",
+        "../media/bw_0213/88.webp",
+        "../media/bw_0213/89.webp",
+        "../media/bw_0213/90.webp",
+        "../media/bw_0213/91.webp",
+        "../media/bw_0213/92.webp"
+      ],
+      "相关命令事件": [
+        135,
+        144,
+        149
+      ],
+      "公开摘要": [
+        "**Checking foot placement**\n**Awaiting prior render**",
+        "**Verifying final render setup**\n**Checking delivery hashes**",
+        "**Verifying animation renders**\n**Finalized the deliverables**",
+        "**Checking final footstep timing**",
+        "**Need to verify completion**"
+      ]
+    },
+    {
+      "阶段": 12,
+      "事件编号": 152,
+      "公开消息": "最终预览检查通过：前景鸟交替迈步，约第 27 帧完成喙部入水，随后保持觅食姿态；镜头向右跟随，倒影清楚可见。现在开始渲染 1920×1080、30fps 的完整 80 帧视频。",
+      "相关文件": [
+        "build_scene",
+        "flamingo"
+      ],
+      "相关预览": [
+        "../media/bw_0213/1.webp",
+        "../media/bw_0213/90.webp",
+        "../media/bw_0213/91.webp",
+        "../media/bw_0213/92.webp"
+      ],
+      "相关命令事件": [
+        144,
+        149,
+        154,
+        160
+      ],
+      "公开摘要": [
+        "**Preparing status output**",
+        "**Capturing task PID**",
+        "**Preparing final scene file**\n**Checking final scene file**",
+        "**Waiting for frame 1**",
+        "**Waiting for final render**\n**Setting up render polling**",
+        "**Evaluating render sample count**\n**Evaluating render sample count**",
+        "**Inspecting frame one**"
+      ]
+    },
+    {
+      "阶段": 13,
+      "事件编号": 164,
+      "公开消息": "1080p 首帧已生成，最终工程也已获取到本地。后台正在持续渲染全部帧；我会继续核查完成帧数、实际输出和进程退出码，视频编码完成后再检查交付文件。",
+      "相关文件": [],
+      "相关预览": [
+        "../media/bw_0213/1.webp"
+      ],
+      "相关命令事件": [
+        154,
+        160,
+        167
+      ],
+      "公开摘要": [
+        "**Checking render progress**\n**Verifying script imports**",
+        "**Monitoring render progress**\n**Preparing progress helper**",
+        "**Waiting on render**\n**Preparing render monitor**",
+        "**继续查询渲染进度**"
+      ]
+    },
+    {
+      "阶段": 14,
+      "事件编号": 175,
+      "公开消息": "已完成 12/80 帧，正在渲染低头动作的前半段。当前日志未出现错误。",
+      "相关文件": [],
+      "相关预览": [],
+      "相关命令事件": [
+        174,
+        177
+      ],
+      "公开摘要": [
+        "**Shortening the report**"
+      ]
+    },
+    {
+      "阶段": 15,
+      "事件编号": 206,
+      "公开消息": "正式渲染的第 27 帧检查通过：喙尖位于水面内，接触处有波纹，颈部与身体倒影清楚可见。",
+      "相关文件": [
+        "inspect_output"
+      ],
+      "相关预览": [
+        "../media/bw_0213/27.webp"
+      ],
+      "相关命令事件": [
+        201,
+        208
+      ],
+      "公开摘要": [
+        "**Reviewing verify_delivery.py**"
+      ]
+    },
+    {
+      "阶段": 16,
+      "事件编号": 217,
+      "公开消息": "已完成 34/80 帧。工程核验将覆盖全部 80 帧的头颈连接和足部 IK，以及视频尺寸、帧率、时长和完整解码。",
+      "相关文件": [],
+      "相关预览": [],
+      "相关命令事件": [
+        212,
+        215,
+        219
+      ],
+      "公开摘要": [
+        "**Rendering progress**"
+      ]
+    },
+    {
+      "阶段": 17,
+      "事件编号": 234,
+      "公开消息": "第 40 帧检查通过，持续入水姿态和倒影正常。剩余帧继续渲染。",
+      "相关文件": [],
+      "相关预览": [
+        "../media/bw_0213/40.webp"
+      ],
+      "相关命令事件": [
+        231,
+        236
+      ],
+      "公开摘要": [
+        "**Rendering the H.264 preview**"
+      ]
+    },
+    {
+      "阶段": 18,
+      "事件编号": 282,
+      "公开消息": "80 帧已全部渲染完成，后台进程退出码为 0。工程动画、H.264 视频参数和完整解码检查均已通过。现在获取全部产物，并检查视频抽帧和本地文件完整性。",
+      "相关文件": [],
+      "相关预览": [],
+      "相关命令事件": [
+        280,
+        287
+      ],
+      "公开摘要": [
+        "**Waiting for metadata retrieval**",
+        "**Waiting on export transfer**",
+        "**Waiting for the file fetch**\n**Waiting on file fetch**",
+        "**Maybe updating download retention**"
+      ]
+    },
+    {
+      "阶段": 19,
+      "事件编号": 290,
+      "公开消息": "最终视频已确认是 H.264、1920×1080、30fps、2.667 秒。正在下载工程、视频、80 张渲染帧和阶段性工程，完成后核对本地文件。",
+      "相关文件": [],
+      "相关预览": [],
+      "相关命令事件": [
+        287,
+        292,
+        294,
+        296,
+        298
+      ],
+      "公开摘要": [
+        "**我等待最终视频文件下载完成。**",
+        "**已完成逐帧渲染校验**"
+      ]
+    },
+    {
+      "阶段": 20,
+      "事件编号": 300,
+      "公开消息": "- [渲染视频](artifacts/exports/flamingos.mp4)：H.264，1920×1080，30fps，80 帧，2.667 秒。\n- [可编辑工程](artifacts/exports/final.blend)：保留双鸟骨骼、步态、低头觅食动作和摄影机关键帧。\n\n完整解码、动画检查与下载校验均通过。羽毛、植被和水波采用简化预演造型。",
+      "相关文件": [],
+      "相关预览": [],
+      "相关命令事件": [
+        292,
+        294,
+        296,
+        298
+      ],
+      "公开摘要": []
+    }
+  ],
+  "交付说明": "- 渲染视频：H.264，1920×1080，30fps，80 帧，2.667 秒。\n- 可编辑工程：保留双鸟骨骼、步态、低头觅食动作和摄影机关键帧。\n\n完整解码、动画检查与下载校验均通过。羽毛、植被和水波采用简化预演造型。"
+}
