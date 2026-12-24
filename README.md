@@ -5,4 +5,5 @@
 - [查看器说明](code2video/README.md)
 - [全部轨迹索引](code2video/index.json)
 - [直接阅读花朵建模轨迹](code2video/traces/bw_0043.json)
+- [主会话与子任务的逐事件轨迹](trace_original/README.md)
 - [asm-agent](asm-agent/) 为预留目录。
