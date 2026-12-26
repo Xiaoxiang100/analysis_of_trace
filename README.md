@@ -31,7 +31,7 @@ Loaded image: step_01.png
 | 入口 | 组织方式 | 数量 |
 |---|---|---:|
 | [训练文件（JSONL）](BlenderWorld_Qwen3.5_SFT_v2/04_训练文件_JSONL/) | 全量和高分子集，每行只含 `messages`、`tools`、`images` | 880 条 / 587 条 |
-| [按题拆分 JSONL](BlenderWorld_Qwen3.5_SFT_v2/04_训练文件_JSONL/按题拆分_210题/) | 一题一个 `.jsonl`，每题内按段序排列 | 210 题 |
+| [按题拆分（格式化 JSON）](BlenderWorld_Qwen3.5_SFT_v2/04_训练文件_JSONL/按题拆分_210题/) | 一题一个带缩进换行的 `.json` 数组，按段序排列，便于直接阅读 | 210 题 |
 | [成品与工具返回](BlenderWorld_Qwen3.5_SFT_v2/05_成品与工具返回/) | 210 题四视角成品、交付回复和读图返回对照 | 210 题 |
 
 ## BlenderWorld 建模轨迹 · SFT v2 · 查看器与评测明细
