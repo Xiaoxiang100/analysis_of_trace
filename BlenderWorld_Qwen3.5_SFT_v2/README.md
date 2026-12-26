@@ -1,5 +1,7 @@
 # BlenderWorld · Qwen3.5 三字段训练集 · SFT v2
 
+[看 210 题的四视角成品、交付回复和工具返回](05_成品与工具返回/) · [看 Video-DR 的工具对照](../Video-DR_轨迹对照/)
+
 **[按题名浏览 210 题](任务目录.md)**　·　[下载 JSON、JSONL 和索引](https://github.com/Xiaoxiang100/analysis_of_trace/releases/download/blenderworld-qwen35-sft-v2/BW-Qwen35-v2-data-880.zip)　·　[下载原分辨率图片](https://github.com/Xiaoxiang100/analysis_of_trace/releases/tag/blenderworld-qwen35-sft-v2)
 
 | 入口 | 内容 | 数量 |

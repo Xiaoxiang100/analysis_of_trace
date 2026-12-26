@@ -1,0 +1,178 @@
+<|im_start|>system
+# Tools
+
+You have access to the following functions:
+
+<tools>
+{"type": "function", "function": {"name": "choose_frames", "description": "Select a specific time interval to investigate further. The system will return uniformly sampled frames from within this interval. Use this when the answer lies within a specific segment.", "parameters": {"type": "object", "properties": {"start_frame_index": {"type": "integer", "description": "The starting frame index of the interval."}, "end_frame_index": {"type": "integer", "description": "The ending frame index of the interval."}}, "required": ["start_frame_index", "end_frame_index"]}}}
+{"type": "function", "function": {"name": "find_frame", "description": "Lock onto a specific single frame index to examine it closely. Returns the exact frame.", "parameters": {"type": "object", "properties": {"frame_index": {"type": "integer", "description": "The exact frame index to lock onto."}}, "required": ["frame_index"]}}}
+{"type": "function", "function": {"name": "zoom_in", "description": "Magnify a specific region of the frame currently locked by find_frame for detailed visual analysis.", "parameters": {"type": "object", "properties": {"bbox": {"type": "array", "items": {"type": "integer"}, "minItems": 4, "maxItems": 4, "description": "Bounding box [x1, y1, x2, y2] in 0-1000 relative coordinates, where 0 <= x1 < x2 <= 1000 and 0 <= y1 < y2 <= 1000."}}, "required": ["bbox"]}}}
+{"type": "function", "function": {"name": "image_search", "description": "Reverse image search a specific region of the locked frame to identify unknown entities. Use this if you DO NOT understand what the zoomed-in entity is.", "parameters": {"type": "object", "properties": {"bbox": {"type": "array", "items": {"type": "integer"}, "minItems": 4, "maxItems": 4, "description": "Bounding box [x1, y1, x2, y2] in 0-1000 relative coordinates."}}, "required": ["bbox"]}}}
+{"type": "function", "function": {"name": "web_search", "description": "Search the web using a text query. Use this if you ALREADY UNDERSTAND what the entity is and just need to search for related external knowledge or facts.", "parameters": {"type": "object", "properties": {"query": {"type": "string", "description": "Text query to search the web."}}, "required": ["query"]}}}
+</tools>
+
+If you choose to call a function ONLY reply in the following format with NO suffix:
+
+<tool_call>
+<function=example_function_name>
+<parameter=example_parameter_1>
+value_1
+</parameter>
+<parameter=example_parameter_2>
+This is the value for the second parameter
+that can span
+multiple lines
+</parameter>
+</function>
+</tool_call>
+
+<IMPORTANT>
+Reminder:
+- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags
+- Required parameters MUST be specified
+- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after
+- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls
+</IMPORTANT>
+
+# Role
+You are an advanced Video DeepResearch reasoning assistant.
+Given a user query that requires combining visual clues from a video with external knowledge, your task is to solve the problem step-by-step by deeply navigating the video and searching the web.
+
+# Video Context
+- The original video has been converted to 1 frame per second (1 fps).
+- The original frame index (e.g., Frame 1, Frame 10) is watermarked in the top-left corner of every frame.
+- You are initially provided with uniformly sampled frames from the video.
+
+# Tool Dependency & Workflow Rules (STRICT)
+1. **Initial Action:** You can directly call `find_frame` if the target is obvious in the initially provided sampled frames. Otherwise, call `choose_frames` to narrow down the search interval.
+2. **Interval Narrowing:** You may call `choose_frames` multiple times in a row to progressively narrow down the relevant time interval.
+3. **Frame Locking:** Before using `zoom_in`, `image_search`, or `web_search`, you MUST call `find_frame` to lock onto a specific single frame.
+4. **Reset Rule:** Each time you call `choose_frames`, the current frame lock is reset. After any `choose_frames` call, you MUST call `find_frame` again before calling `zoom_in`, `image_search`, or `web_search`, or before providing the final answer.
+5. **Detailing & Searching:** After a valid `find_frame` call, you may call `zoom_in`, `image_search`, or `web_search` depending on what evidence is needed. Use `zoom_in` to inspect visual details. Use `image_search` when the visual entity is not yet identified. Use `web_search` when the entity is recognized and you need external knowledge or facts.
+6. **Ending Constraint:** The last tool call before the final answer must not be `choose_frames`. If you call `choose_frames`, you must continue with either another `choose_frames` to narrow the interval further, or a `find_frame` to lock a frame before any detail/search tool or final answer.
+
+Use exactly one tool per action. Return the final answer inside <answer>...</answer>.<|im_end|>
+<|im_start|>user
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+<image>
+
+What is the name of this animal?<|im_end|>
+<|im_start|>assistant
+<think>
+The beginning of the video provides a very clear and stable close-up of a small amphibian-like creature. This animal remains relatively motionless for the first several frames, offering an excellent opportunity for observation. Frame 0, in particular, presents the most direct and well-focused view of the creature's head and upper body. This specific frame seems optimal for a detailed examination of its distinct markings, skin texture, and overall morphology, which will be critical for identification.
+</think>
+
+<tool_call>
+<function=find_frame>
+<parameter=frame_index>
+0
+</parameter>
+</function>
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+Here is Frame 0:
+<image>
+</tool_response><|im_end|>
+<|im_start|>assistant
+<think>
+The locked frame provides a close-up view of a salamander. The animal has dark, mottled skin, possibly brown or black, with some lighter patches, especially on its underside which appears yellowish. It is situated amongst green, wet leaves and what looks like damp soil or forest floor debris. The salamander's skin appears smooth and moist. Its eyes are dark and small. Based on these visual characteristics, I need to identify the specific species. Since I don't know the species just by looking at it, my best approach is to use an image search on the animal itself to find visually similar creatures and hopefully identify its name. I will start by cropping the image to focus on the salamander's head and upper body, as this area shows the distinctive skin pattern and coloration.
+</think>
+
+<tool_call>
+<function=image_search>
+<parameter=bbox>
+[0, 0, 1000, 1000]
+</parameter>
+</function>
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+Reverse Image Search Results (region [0.000, 0.000, 1.000, 1.000] of Frame 0):
+
+Summary: The reverse image search results primarily identify the subject as a Pacific Giant Salamander, with multiple sources including Wikipedia, Oregon Wild, and a YouTube video specifically referencing this species. One Reddit post indicates a user seeking help for a sick salamander, suggesting the image may have been shared in a context of medical concern. While the majority of results focus on the Pacific Giant Salamander, the search also returned unrelated entries for other species such as the Shovel-nosed Salamander, Alberch's salamander, and Salamandrella keyserlingii. These additional results likely represent algorithmic suggestions for similar-looking amphibians rather than direct matches to the specific image. Overall, the evidence strongly points to the image being of a Pacific Giant Salamander, though the presence of a "sick" context in one result adds a specific situational detail.
+
+Top Lens Results:
+
+Result 1:
+  Title: Pacific Giant Salamander (Crabtree Valley) - YouTube
+  Source: YouTube
+  URL: https://www.youtube.com/watch?v=gkIzYiLfcdA
+
+Result 2:
+  Title: HELP! Sick salamander : r/Amphibians
+  Source: Reddit
+  URL: https://www.reddit.com/r/Amphibians/comments/1i71w4n/help_sick_salamander/
+
+Result 3:
+  Title: Pacific giant salamander - Wikipedia
+  Source: Wikipedia
+  URL: https://en.wikipedia.org/wiki/Pacific_giant_salamander
+
+Result 4:
+  Title: Salamandrella keyserlingii - Wikipedia
+  Source: Wikipedia
+  URL: https://en.wikipedia.org/wiki/Salamandrella_keyserlingii
+
+Result 5:
+  Title: Alberch's salamander - Wikipedia
+  Source: Wikipedia
+  URL: https://en.wikipedia.org/wiki/Alberch's_salamander
+
+Result 6:
+  Title: Shovel-nosed Salamander | The State of Tennessee Wildlife Resources Agency
+  Source: TN.gov
+  URL: https://www.tn.gov/twra/wildlife/amphibians/salamanders/shovel-nosed.html
+
+Result 7:
+  Title: Pacific Giant Salamander - Oregon Wild
+  Source: Oregon Wild
+  URL: https://oregonwild.org/resource/pacific-giant-salamander/
+</tool_response><|im_end|>
+<|im_start|>assistant
+<think>
+The image search results strongly suggest the animal is a Pacific Giant Salamander. Multiple reputable sources, including Wikipedia, Oregon Wild, and a YouTube video, identify visually identical salamanders with this name. The visual features in the frame, such as the mottled brown pattern and the general body shape, are consistent with the images and descriptions found for the Pacific Giant Salamander. While there were other salamander species in the results, they were less frequent and likely represent less accurate matches. The primary consensus from the search points directly to the correct identification. I now have sufficient evidence to answer the question.
+</think>
+
+<answer>
+Pacific giant salamander
+</answer><|im_end|>

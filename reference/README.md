@@ -1,5 +1,7 @@
 # VideoSearcher SFT 参考轨迹
 
+[查看 8 条 Video-DR 逐步对照](../Video-DR_轨迹对照/) · 并排核对工具调用、实际返回、Qwen3.5 格式和答案依据。
+
 从 `VideoSearcher-Data/videosearcher-sft/videosearcher-sft.jsonl` 的 3,881 条记录中，按工具组合和问题类型挑选了 10 条。点击第一列可查看单题 JSONL，点击案例名可查看排版后的对话和配图。想看一次用齐五种工具的例子，可以从 [09 · 辨认客机](09.md) 开始。
 
 | 单题原始数据 | 案例阅读版 | 工具调用顺序 | 原始行号 |

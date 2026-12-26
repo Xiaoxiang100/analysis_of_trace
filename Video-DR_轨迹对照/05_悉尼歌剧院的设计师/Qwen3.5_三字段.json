@@ -1,0 +1,125 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "# Role\nYou are an advanced Video DeepResearch reasoning assistant.\nGiven a user query that requires combining visual clues from a video with external knowledge, your task is to solve the problem step-by-step by deeply navigating the video and searching the web.\n\n# Video Context\n- The original video has been converted to 1 frame per second (1 fps).\n- The original frame index (e.g., Frame 1, Frame 10) is watermarked in the top-left corner of every frame.\n- You are initially provided with uniformly sampled frames from the video.\n\n# Tool Dependency & Workflow Rules (STRICT)\n1. **Initial Action:** You can directly call `find_frame` if the target is obvious in the initially provided sampled frames. Otherwise, call `choose_frames` to narrow down the search interval.\n2. **Interval Narrowing:** You may call `choose_frames` multiple times in a row to progressively narrow down the relevant time interval.\n3. **Frame Locking:** Before using `zoom_in`, `image_search`, or `web_search`, you MUST call `find_frame` to lock onto a specific single frame.\n4. **Reset Rule:** Each time you call `choose_frames`, the current frame lock is reset. After any `choose_frames` call, you MUST call `find_frame` again before calling `zoom_in`, `image_search`, or `web_search`, or before providing the final answer.\n5. **Detailing & Searching:** After a valid `find_frame` call, you may call `zoom_in`, `image_search`, or `web_search` depending on what evidence is needed. Use `zoom_in` to inspect visual details. Use `image_search` when the visual entity is not yet identified. Use `web_search` when the entity is recognized and you need external knowledge or facts.\n6. **Ending Constraint:** The last tool call before the final answer must not be `choose_frames`. If you call `choose_frames`, you must continue with either another `choose_frames` to narrow the interval further, or a `find_frame` to lock a frame before any detail/search tool or final answer.\n\nUse exactly one tool per action. Return the final answer inside <answer>...</answer>.",
+      "loss": false
+    },
+    {
+      "role": "user",
+      "content": "<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n\nWho designed the iconic waterfront building with the distinctive white sail-shaped shells shown throughout the video?",
+      "loss": false
+    },
+    {
+      "role": "assistant",
+      "content": "<think>\nThis video appears to be a documentary or featurette exploring the Sydney Opera House. The iconic building with its distinctive white sail-shaped shells is prominently featured throughout, with shots ranging from close-ups of its exterior architecture to sweeping aerial views. Several individuals are shown within the building and its surroundings, including a man in a blue jacket and glasses who appears in numerous scenes and a woman in a blue pinstripe shirt. The video also includes shots of construction or renovation work, an orchestra in rehearsal, and a presentation on a large screen that reads \"TA-NEHISI COATES: POLITICS, PROTEST, AND POP CULTURE\". Towards the end, credits appear, listing names such as \"HERRON\", \"LOU ROSICKY\", and \"VERSUS Media\", along with \"Sydney Opera House\" and information about \"Artworks\" and \"Additional Footage\".\n\nThe video opens with several striking shots of a world-famous waterfront structure, immediately recognizable by its distinctive, overlapping white sail-shaped shells. Frame 0 provides a close-up of these iconic roof structures against the sky, while Frame 8 pulls back to show the building's massive stepped podium with people walking, and Frame 17 offers an expansive aerial view of the building situated on the harbor. Given that these opening shots serve to introduce the architectural subject of the video, this initial sequence is highly likely to contain title cards, introductory text, or graphics that identify the building and its original designer. I will investigate the frames between Frame 0 and Frame 17 more closely to see if the architect's name is presented during this opening montage.\n</think>\n\n<tool_call>\n<function=choose_frames>\n<parameter=start_frame_index>\n0\n</parameter>\n<parameter=end_frame_index>\n17\n</parameter>\n</function>\n</tool_call>",
+      "loss": true
+    },
+    {
+      "role": "tool",
+      "content": "Here are 8 uniformly sampled frames from the interval [Frame 0 to Frame 17]:\n\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>\n<image>",
+      "loss": false
+    },
+    {
+      "role": "assistant",
+      "content": "<think>\nThe opening frames of the video present several clear exterior shots of a large, distinctive building characterized by massive, curved white structures that resemble sails. Frame 8 offers a wide, unobstructed view of these iconic architectural features from the ground level, with people walking on the steps leading up to it. Focusing on this early, clear view of the building's exterior will allow me to confirm the identity of the structure, which is the necessary first step in determining who designed it.\n</think>\n\n<tool_call>\n<function=find_frame>\n<parameter=frame_index>\n8\n</parameter>\n</function>\n</tool_call>",
+      "loss": true
+    },
+    {
+      "role": "tool",
+      "content": "Here is Frame 8:\n<image>",
+      "loss": false
+    },
+    {
+      "role": "assistant",
+      "content": "<think>\nThe locked frame presents a low-angle shot looking up a wide set of monumental stairs leading to a very distinctive architectural structure. This structure features prominent, overlapping, sail-shaped shells covered in white tiles, with dark glass walls underneath. Several people are visible on the stairs, including a man in a blue jacket walking upwards, and a few others standing or walking further down. The building is instantly recognizable as the Sydney Opera House. My earlier navigation of the video confirms this, as I noted the video explores the Sydney Opera House and even shows credits mentioning it. The question asks who designed this iconic waterfront building with the distinctive white sail-shaped shells. Since I already recognize the building as the Sydney Opera House and have confirmation from my earlier observations, I don't need to perform an image search. Instead, I can directly use a web search to find out who the architect or designer of the Sydney Opera House was.\n</think>\n\n<tool_call>\n<function=web_search>\n<parameter=query>\nwho designed the Sydney Opera House\n</parameter>\n</function>\n</tool_call>",
+      "loss": true
+    },
+    {
+      "role": "tool",
+      "content": "Web Search Results for \"who designed the Sydney Opera House\":\n\nThe Sydney Opera House was originally designed by Danish architect **Jørn Utzon**, who won an international design competition in 1957. However, following Utzon's resignation in 1966 due to disputes over costs and scheduling, the project was completed by an Australian architectural team led by **Peter Hall**. Hall, along with his consortium Hall Todd & Littlemore, was responsible for resolving the remaining design issues, particularly the interiors and enclosing glass walls, before the building was officially opened in 1973.",
+      "loss": false
+    },
+    {
+      "role": "assistant",
+      "content": "<think>\nThe web search results indicate that the original designer of the Sydney Opera House was Danish architect Jørn Utzon, who won the design competition in 1957. Although he resigned in 1966 and the project was completed by an Australian team led by Peter Hall, Jørn Utzon is universally credited as the principal architect and visionary behind the iconic sail-shaped design shown in the video. The question asks who designed the iconic waterfront building with the distinctive white sail-shaped shells shown throughout the video. The answer is Jørn Utzon.\n</think>\n<answer>\nJørn Utzon\n</answer>",
+      "loss": true
+    }
+  ],
+  "tools": "[{\"type\": \"function\", \"function\": {\"name\": \"choose_frames\", \"description\": \"Select a specific time interval to investigate further. The system will return uniformly sampled frames from within this interval. Use this when the answer lies within a specific segment.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"start_frame_index\": {\"type\": \"integer\", \"description\": \"The starting frame index of the interval.\"}, \"end_frame_index\": {\"type\": \"integer\", \"description\": \"The ending frame index of the interval.\"}}, \"required\": [\"start_frame_index\", \"end_frame_index\"]}}}, {\"type\": \"function\", \"function\": {\"name\": \"find_frame\", \"description\": \"Lock onto a specific single frame index to examine it closely. Returns the exact frame.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"frame_index\": {\"type\": \"integer\", \"description\": \"The exact frame index to lock onto.\"}}, \"required\": [\"frame_index\"]}}}, {\"type\": \"function\", \"function\": {\"name\": \"zoom_in\", \"description\": \"Magnify a specific region of the frame currently locked by find_frame for detailed visual analysis.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"bbox\": {\"type\": \"array\", \"items\": {\"type\": \"integer\"}, \"minItems\": 4, \"maxItems\": 4, \"description\": \"Bounding box [x1, y1, x2, y2] in 0-1000 relative coordinates, where 0 <= x1 < x2 <= 1000 and 0 <= y1 < y2 <= 1000.\"}}, \"required\": [\"bbox\"]}}}, {\"type\": \"function\", \"function\": {\"name\": \"image_search\", \"description\": \"Reverse image search a specific region of the locked frame to identify unknown entities. Use this if you DO NOT understand what the zoomed-in entity is.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"bbox\": {\"type\": \"array\", \"items\": {\"type\": \"integer\"}, \"minItems\": 4, \"maxItems\": 4, \"description\": \"Bounding box [x1, y1, x2, y2] in 0-1000 relative coordinates.\"}}, \"required\": [\"bbox\"]}}}, {\"type\": \"function\", \"function\": {\"name\": \"web_search\", \"description\": \"Search the web using a text query. Use this if you ALREADY UNDERSTAND what the entity is and just need to search for related external knowledge or facts.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"query\": {\"type\": \"string\", \"description\": \"Text query to search the web.\"}}, \"required\": [\"query\"]}}}]",
+  "images": [
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000000.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000008.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000017.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000025.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000034.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000042.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000051.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000059.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000068.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000076.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000085.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000093.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000102.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000110.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000119.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000127.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000136.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000144.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000153.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000161.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000170.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000178.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000187.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000195.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000204.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000212.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000221.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000229.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000238.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000246.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000255.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000263.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000272.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000280.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000289.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000297.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000306.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000314.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000323.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000331.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000340.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000348.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000357.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000365.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000374.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000382.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000391.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000399.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000408.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000416.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000425.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000433.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000442.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000450.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000459.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000467.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000476.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000484.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000493.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000501.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000510.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000518.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000527.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000536.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000000.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000002.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000004.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000007.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000009.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000012.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000014.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000017.jpg",
+    "reference/video_dr_gen/fvqa_2.5flashlite_2.5pro/frames/fvqa_327_aug__fvqa_327_aug_Sydney Opera House_-Imu2BMnydc/frame_000008.jpg"
+  ]
+}
