@@ -1,13 +1,16 @@
-# Analysis of Trace
-
-下载并解压仓库后，可直接用浏览器打开对应目录的 index.html。
+# 轨迹分析与可视化 · Analysis of Trace
 
 ## BlenderWorld 建模轨迹 · SFT v2
 
-双击 **modeling_sft_v2/index.html**，可查看 210 条完整轨迹和 880 个训练样本。
+**[按题名浏览 210 道建模任务](BlenderWorld_建模轨迹_SFT_v2/任务目录.md)**
 
-- [界面预览与长度分布](modeling_sft_v2/README.md)
-- [分题 JSON](modeling_sft_v2/traces/) · [分样本 JSON](modeling_sft_v2/samples/) · [统计结果](modeling_sft_v2/stats.json)
+| 入口 | 适合查看 | 数量 |
+|---|---|---:|
+| [完整连续轨迹](BlenderWorld_建模轨迹_SFT_v2/01_完整连续轨迹_210题/) | 从任务要求到最终评测的全过程，每题一个 JSON | 210 题 |
+| [独立训练样本](BlenderWorld_建模轨迹_SFT_v2/02_独立训练样本_880条/) | 分开的建模执行和压缩摘要，每条一个 JSON | 880 条 |
+| [逐题长度与评分](BlenderWorld_建模轨迹_SFT_v2/03_长度统计与索引/逐题长度.csv) | 每题的 token 数、轮数和评分 | 210 行 |
+
+[查看界面预览与长度分布](BlenderWorld_建模轨迹_SFT_v2/)。离线浏览时，解压后双击 **BlenderWorld_建模轨迹_SFT_v2/index.html**。
 
 ## Code2Video
 
