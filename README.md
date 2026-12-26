@@ -1,6 +1,20 @@
 # 轨迹分析与可视化 · Analysis of Trace
 
-## BlenderWorld 建模轨迹 · SFT v2
+## BlenderWorld · Qwen3.5 三字段训练集
+
+[按题名浏览 210 题](BlenderWorld_Qwen3.5_SFT_v2/任务目录.md) · [下载数据包和原分辨率图片](https://github.com/Xiaoxiang100/analysis_of_trace/releases/tag/blenderworld-qwen35-sft-v2)
+
+| 入口 | 组织方式 | 数量 |
+|---|---|---:|
+| [单段完成](BlenderWorld_Qwen3.5_SFT_v2/01_单段完成_25题/) | 一题一个 JSON | 25 题 |
+| [分段续接](BlenderWorld_Qwen3.5_SFT_v2/02_分段续接_185题/) | 每道题按段号排列，执行记录和压缩摘要放在一起 | 185 题 |
+| [训练文件](BlenderWorld_Qwen3.5_SFT_v2/04_训练文件_JSONL/) | 全量和高分子集，每行只含 `messages`、`tools`、`images` | 880 条 / 587 条 |
+
+[逐样本索引](BlenderWorld_Qwen3.5_SFT_v2/03_索引与统计/逐样本索引.csv) · [超过 64K 的 11 条样本](BlenderWorld_Qwen3.5_SFT_v2/03_索引与统计/超过64K的11条样本.md)
+
+## BlenderWorld 建模轨迹 · SFT v2 · 查看器与评测明细
+
+以下是同一批任务的展示版，含评测和审计字段。
 
 **[按题名浏览 210 道建模任务](BlenderWorld_建模轨迹_SFT_v2/任务目录.md)**
 
