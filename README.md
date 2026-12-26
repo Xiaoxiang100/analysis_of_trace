@@ -30,11 +30,9 @@ Loaded image: step_01.png
 
 | 入口 | 组织方式 | 数量 |
 |---|---|---:|
-| [单段完成](BlenderWorld_Qwen3.5_SFT_v2/01_单段完成_25题/) | 一题一个 JSON | 25 题 |
-| [分段续接](BlenderWorld_Qwen3.5_SFT_v2/02_分段续接_185题/) | 每道题按段号排列，执行记录和压缩摘要放在一起 | 185 题 |
-| [训练文件](BlenderWorld_Qwen3.5_SFT_v2/04_训练文件_JSONL/) | 全量和高分子集，每行只含 `messages`、`tools`、`images` | 880 条 / 587 条 |
-
-[逐样本索引](BlenderWorld_Qwen3.5_SFT_v2/03_索引与统计/逐样本索引.csv) · [超过 64K 的 11 条样本](BlenderWorld_Qwen3.5_SFT_v2/03_索引与统计/超过64K的11条样本.md)
+| [训练文件（JSONL）](BlenderWorld_Qwen3.5_SFT_v2/04_训练文件_JSONL/) | 全量和高分子集，每行只含 `messages`、`tools`、`images` | 880 条 / 587 条 |
+| [按题拆分 JSONL](BlenderWorld_Qwen3.5_SFT_v2/04_训练文件_JSONL/按题拆分_210题/) | 一题一个 `.jsonl`，每题内按段序排列 | 210 题 |
+| [成品与工具返回](BlenderWorld_Qwen3.5_SFT_v2/05_成品与工具返回/) | 210 题四视角成品、交付回复和读图返回对照 | 210 题 |
 
 ## BlenderWorld 建模轨迹 · SFT v2 · 查看器与评测明细
 
